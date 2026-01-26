@@ -80,57 +80,72 @@
       </section>
 
 
-      <section id="featured" class="featured">
+      <section id="products-premium" class="products" aria-labelledby="products-premium-title">
         <div class="container">
           <div class="row">
             <div class="col col-12">
               <div class="section-head">
-                <h2>Featured capsules</h2>
-                <p>Three premium statements in one quiet collection.</p>
+                <h2 id="products-premium-title">Premium lineup</h2>
+                <p>Higher spec, same design language.</p>
               </div>
             </div>
           </div>
 
-          <div class="pr-rail" 
-            data-pr-rail 
-            style="--pr-item-width: 460px; --pr-item-height: 260px; --pr-media-height: 150px;"
-            aria-label="Featured capsules">
-            <button class="pr-rail__nav pr-rail__nav--left" type="button" aria-label="Scroll left">
+          <div
+            class="pr-rail"
+            data-pr-rail
+            data-pr-scroll-ratio="0.85"
+            data-pr-edge-threshold="1"
+            style="--pr-item-width: 240px; --pr-item-height: 380px; --pr-media-height: 140px;"
+            aria-label="Premium lineup"
+          >
+            <button class="pr-rail__nav pr-rail__nav--left" type="button" data-pr-prev aria-label="Scroll left">
               <span class="pr-rail__icon" aria-hidden="true">‹</span>
             </button>
 
-             <div class="pr-rail__viewport" tabindex="0">
-                <div class="pr-rail__track">
-                  <!-- IMPORTANT: remove col-* wrappers, put cards directly inside the track -->
-                  <article class="card card-premium pr-rail__card">
-                    <div class="card-visual"></div>
-                    <h3>Obsidian Capsule</h3>
-                    <p>Deep matte finish with precision-milled edges.</p>
-                  </article>
+            <div class="pr-rail__viewport" data-pr-viewport tabindex="0">
+              <div class="pr-rail__track" data-pr-track>
+                <article class="product pr-rail__item" data-pr-item>
+                  <div class="product-visual"></div>
+                  <h3>Nova X</h3>
+                  <p>Upgraded drivers and deeper bass.</p>
+                  <div class="product-row">
+                    <span class="price">$399</span>
+                    <button class="button button-ghost">Buy</button>
+                  </div>
+                </article>
 
-                  <article class="card card-premium pr-rail__card">
-                    <div class="card-visual"></div>
-                    <h3>Airline Edition</h3>
-                    <p>Ultralight build with brushed aluminum touch.</p>
-                  </article>
+                <article class="product pr-rail__item" data-pr-item>
+                  <div class="product-visual"></div>
+                  <h3>Nova X Max</h3>
+                  <p>Wider stage, higher headroom.</p>
+                  <div class="product-row">
+                    <span class="price">$499</span>
+                    <button class="button button-ghost">Buy</button>
+                  </div>
+                </article>
 
-                  <article class="card card-premium pr-rail__card">
-                    <div class="card-visual"></div>
-                    <h3>Studio Array</h3>
-                    <p>Balanced acoustics engineered for quiet rooms.</p>
-                  </article>
+                   <article class="product pr-rail__item" data-pr-item>
+                  <div class="product-visual"></div>
+                  <h3>Nova X Less</h3>
+                  <p>Wider stage, higher headroom.</p>
+                  <div class="product-row">
+                    <span class="price">$999</span>
+                    <button class="button button-ghost">Buy</button>
+                  </div>
+                </article>
 
-                  <!-- Add more cards if you want the rail to actually scroll -->
-                </div>
+                <!-- add more items -->
               </div>
+            </div>
 
-            <button class="pr-rail__nav pr-rail__nav--right" type="button" aria-label="Scroll right">
+            <button class="pr-rail__nav pr-rail__nav--right" type="button" data-pr-next aria-label="Scroll right">
               <span class="pr-rail__icon" aria-hidden="true">›</span>
             </button>
           </div>
-
         </div>
       </section>
+
 
       <section id="products" class="products" aria-labelledby="products-title">
         <div class="container">
@@ -143,19 +158,26 @@
             </div>
           </div>
 
-          <!-- NEW: scroll rail -->
-          <div class="pr-rail" 
-            data-pr-rail 
-             style="--pr-item-width: 200px; --pr-item-height: 360px; --pr-media-height: 120px;"
-            aria-label="The essentials lineup">
-            <button class="pr-rail__nav pr-rail__nav--left" type="button" aria-label="Scroll left">
+          <div
+            class="pr-rail"
+            data-pr-rail
+            data-pr-scroll-ratio="0.85"
+            data-pr-edge-threshold="1"
+            style="--pr-item-width: 200px; --pr-item-height: 360px; --pr-media-height: 120px;"
+            aria-label="The essentials lineup"
+          >
+            <button
+              class="pr-rail__nav pr-rail__nav--left"
+              type="button"
+              data-pr-prev
+              aria-label="Scroll left"
+            >
               <span class="pr-rail__icon" aria-hidden="true">‹</span>
             </button>
 
-            <div class="pr-rail__viewport" tabindex="0">
-              <div class="pr-rail__track">
-                <!-- IMPORTANT: product articles are direct children of the track -->
-                <article class="product pr-rail__item">
+            <div class="pr-rail__viewport" data-pr-viewport tabindex="0">
+              <div class="pr-rail__track" data-pr-track>
+                <article class="product pr-rail__item" data-pr-item>
                   <div class="product-visual"></div>
                   <h3>Nova One</h3>
                   <p>Compact core for everyday clarity.</p>
@@ -165,7 +187,7 @@
                   </div>
                 </article>
 
-                <article class="product pr-rail__item">
+                <article class="product pr-rail__item" data-pr-item>
                   <div class="product-visual"></div>
                   <h3>Nova Air</h3>
                   <p>Lightweight with a satin finish.</p>
@@ -175,7 +197,7 @@
                   </div>
                 </article>
 
-                <article class="product pr-rail__item">
+                <article class="product pr-rail__item" data-pr-item>
                   <div class="product-visual"></div>
                   <h3>Nova Studio</h3>
                   <p>Balanced acoustics for focused spaces.</p>
@@ -185,7 +207,7 @@
                   </div>
                 </article>
 
-                <article class="product pr-rail__item">
+                <article class="product pr-rail__item" data-pr-item>
                   <div class="product-visual"></div>
                   <h3>Nova Pro</h3>
                   <p>Extended range and refined tuning.</p>
@@ -195,7 +217,7 @@
                   </div>
                 </article>
 
-                <article class="product pr-rail__item">
+                <article class="product pr-rail__item" data-pr-item>
                   <div class="product-visual"></div>
                   <h3>Nova Mini</h3>
                   <p>Minimal form, maximum focus.</p>
@@ -205,7 +227,7 @@
                   </div>
                 </article>
 
-                <article class="product pr-rail__item">
+                <article class="product pr-rail__item" data-pr-item>
                   <div class="product-visual"></div>
                   <h3>Nova Max</h3>
                   <p>Immersive sound in a single slab.</p>
@@ -215,7 +237,7 @@
                   </div>
                 </article>
 
-                <article class="product pr-rail__item">
+                <article class="product pr-rail__item" data-pr-item>
                   <div class="product-visual"></div>
                   <h3>Nova Duo</h3>
                   <p>Pairing-ready, always balanced.</p>
@@ -225,7 +247,7 @@
                   </div>
                 </article>
 
-                <article class="product pr-rail__item">
+                <article class="product pr-rail__item" data-pr-item>
                   <div class="product-visual"></div>
                   <h3>Nova Arc</h3>
                   <p>Curved silhouette with soft touch.</p>
@@ -237,14 +259,19 @@
               </div>
             </div>
 
-            <button class="pr-rail__nav pr-rail__nav--right" type="button" aria-label="Scroll right">
+            <button
+              class="pr-rail__nav pr-rail__nav--right"
+              type="button"
+              data-pr-next
+              aria-label="Scroll right"
+            >
               <span class="pr-rail__icon" aria-hidden="true">›</span>
             </button>
           </div>
         </div>
       </section>
 
-
+      
       <section class="promo" aria-labelledby="promo-title">
         <div class="container">
           <div class="row">

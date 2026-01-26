@@ -1,19 +1,21 @@
-.pr-rail{
-  /* defaults (override per rail with inline style) */
+/* =========================
+   Product Rail (generic)
+   ========================= */
+
+[data-pr-rail] {
+  /* defaults (override per rail via inline style or CSS) */
   --pr-gap: 16px;
   --pr-side-padding: 56px;
-
   --pr-item-width: 280px;
-  --pr-item-height: 320px;
-  --pr-media-height: 140px;
-
+  --pr-item-height: auto;
   --pr-btn-size: 44px;
 
   position: relative;
   max-width: 100%;
 }
 
-.pr-rail__viewport{
+/* Viewport scroll container */
+[data-pr-viewport] {
   overflow-x: auto;
   overflow-y: hidden;
   -webkit-overflow-scrolling: touch;
@@ -21,73 +23,68 @@
   scrollbar-width: none;
   padding: 8px 0;
 }
-.pr-rail__viewport::-webkit-scrollbar{ display:none; }
+[data-pr-viewport]::-webkit-scrollbar {
+  display: none;
+}
 
-.pr-rail__track{
+/* Track */
+[data-pr-track] {
   display: flex;
   gap: var(--pr-gap);
   padding: 0 var(--pr-side-padding);
   scroll-snap-type: x proximity;
 }
 
-.pr-rail__item{
+/* Items */
+[data-pr-item] {
   flex: 0 0 auto;
   width: var(--pr-item-width);
   height: var(--pr-item-height);
   scroll-snap-align: start;
 }
 
-/* Keep bottoms aligned for product cards */
-.pr-rail .product.pr-rail__item{
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
-}
-.pr-rail .product.pr-rail__item .product-row{ margin-top:auto; }
-.pr-rail .product.pr-rail__item .product-visual{
-  height: var(--pr-media-height);
-  flex: 0 0 auto;
-}
+/* =========================
+   Arrows (generic)
+   ========================= */
 
-/* Featured card media sizing */
-.pr-rail .card.pr-rail__item{
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
-}
-.pr-rail .card.pr-rail__item .card-visual{
-  height: var(--pr-media-height);
-  flex: 0 0 auto;
-}
-
-/* Arrows */
-.pr-rail__nav{
-  position:absolute;
-  top:50%;
-  transform:translateY(-50%);
-  width:var(--pr-btn-size);
-  height:var(--pr-btn-size);
-  border-radius:999px;
-  border:1px solid rgba(0,0,0,.08);
-  background:rgba(255,255,255,.65);
+[data-pr-prev],
+[data-pr-next] {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: var(--pr-btn-size);
+  height: var(--pr-btn-size);
+  border-radius: 999px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  background: rgba(255, 255, 255, 0.65);
   backdrop-filter: blur(8px);
-  box-shadow:0 6px 18px rgba(0,0,0,.12);
-  display:grid;
-  place-items:center;
-  cursor:pointer;
-  z-index:2;
-  padding:0;
-}
-.pr-rail__nav--left{ left:8px; }
-.pr-rail__nav--right{ right:8px; }
-
-.pr-rail__icon{
-  font-size:26px;
-  line-height:1;
-  color:rgba(0,0,0,.75);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  z-index: 2;
+  padding: 0;
 }
 
-.pr-rail__nav.is-hidden{
-  opacity:0;
-  pointer-events:none;
+[data-pr-prev] {
+  left: 8px;
+}
+
+[data-pr-next] {
+  right: 8px;
+}
+
+/* Hide state */
+[data-pr-prev].is-hidden,
+[data-pr-next].is-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Optional: icon sizing (if you use text arrows) */
+[data-pr-prev] > span,
+[data-pr-next] > span {
+  font-size: 26px;
+  line-height: 1;
+  color: rgba(0, 0, 0, 0.75);
 }

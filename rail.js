@@ -1,34 +1,54 @@
-  (function initProductRails() {
-    const rails = document.querySelectorAll("[data-pr-rail]");
-    if (!rails.length) return;
+(function initProductRails() {
+  const rails = document.querySelectorAll("[data-pr-rail]");
+  if (!rails.length) return;
 
-    rails.forEach((rail) => {
-      const viewport = rail.querySelector(".pr-rail__viewport");
-      const leftBtn = rail.querySelector(".pr-rail__nav--left");
-      const rightBtn = rail.querySelector(".pr-rail__nav--right");
+  rails.forEach((rail) => {
+    const viewport = rail.querySelector("[data-pr-viewport]");
+    const leftBtn = rail.querySelector("[data-pr-prev]");
+    const rightBtn = rail.querySelector("[data-pr-next]");
 
-      if (!viewport || !leftBtn || !rightBtn) return;
+    if (!viewport || !leftBtn || !rightBtn) return;
 
-      function updateButtons() {
-        const maxScrollLeft = viewport.scrollWidth - viewport.clientWidth;
-        const atStart = viewport.scrollLeft <= 1;
-        const atEnd = viewport.scrollLeft >= maxScrollLeft - 1;
+    // Per-rail optional config
+    const scrollRatioRaw = rail.dataset.prScrollRatio;
+    const edgeThresholdRaw = rail.dataset.prEdgeThreshold;
 
-        leftBtn.classList.toggle("is-hidden", atStart);
-        rightBtn.classList.toggle("is-hidden", atEnd);
+    const scrollRatio = Number.isFinite(Number(scrollRatioRaw))
+      ? Math.min(Math.max(Number(scrollRatioRaw), 0.1), 1)
+      : 0.85;
+
+    const edgeThreshold = Number.isFinite(Number(edgeThresholdRaw))
+      ? Math.max(Number(edgeThresholdRaw), 0)
+      : 1;
+
+    function updateButtons() {
+      const maxScrollLeft = viewport.scrollWidth - viewport.clientWidth;
+
+      // If it can't scroll, hide both
+      if (maxScrollLeft <= 0) {
+        leftBtn.classList.add("is-hidden");
+        rightBtn.classList.add("is-hidden");
+        return;
       }
 
-      function scrollByPage(direction) {
-        const amount = Math.round(viewport.clientWidth * 0.85) * direction;
-        viewport.scrollBy({ left: amount, behavior: "smooth" });
-      }
+      const atStart = viewport.scrollLeft <= edgeThreshold;
+      const atEnd = viewport.scrollLeft >= maxScrollLeft - edgeThreshold;
 
-      leftBtn.addEventListener("click", () => scrollByPage(-1));
-      rightBtn.addEventListener("click", () => scrollByPage(1));
+      leftBtn.classList.toggle("is-hidden", atStart);
+      rightBtn.classList.toggle("is-hidden", atEnd);
+    }
 
-      viewport.addEventListener("scroll", () => requestAnimationFrame(updateButtons));
-      window.addEventListener("resize", updateButtons);
+    function scrollByPage(direction) {
+      const amount = Math.round(viewport.clientWidth * scrollRatio) * direction;
+      viewport.scrollBy({ left: amount, behavior: "smooth" });
+    }
 
-      updateButtons();
-    });
-  })();
+    leftBtn.addEventListener("click", () => scrollByPage(-1));
+    rightBtn.addEventListener("click", () => scrollByPage(1));
+
+    viewport.addEventListener("scroll", () => requestAnimationFrame(updateButtons));
+    window.addEventListener("resize", updateButtons);
+
+    updateButtons();
+  });
+})();
